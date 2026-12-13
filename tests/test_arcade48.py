@@ -42,8 +42,27 @@ class ArcadeTests(unittest.TestCase):
   self.assertFalse(spawn_allowed([dict(weight=1,lane=1,entry=True)],1,1,4))
   self.assertTrue(spawn_allowed([],0,1,1))
   shots=DescendingShots();self.assertTrue(shots.spawn(10,17));self.assertEqual(shots.tick(72),1)
+ def test_more_rules(self):
+  self.assertEqual(stack_place(5,4,5,4,4),((5,4),3000,0))
+  self.assertEqual(stack_place(6,4,5,4),((6,3),250,0))
+  self.assertEqual(stack_place(20,4,5,4),(None,0,0))
+  self.assertEqual(multi_hit_score([100,250],0),(1350,1))
+  self.assertEqual(multi_hit_score([100],4),(300,5))
+  self.assertEqual(drop_result(-9),("miss",3))
+  self.assertEqual(runner_crossing(41,40,7,0),(True,1,50))
+  self.assertEqual(runner_crossing(41,40,23,2),(False,0,0))
+  self.assertEqual(giant_period(3,True),2)
  def test_assemble(self):
   root=Path(__file__).resolve().parents[1]
   for file in ("platform48/patch.asm","platform48/rle.asm","circus/cell.asm"):
    org,code=Asm().assemble("ORG 0x8000\n"+(root/"core/z80"/file).read_text());self.assertEqual(org,0x8000);self.assertTrue(code)
+  fixtures={
+    "circus/preshift.asm":"NFRAMES EQU 1\nSPR_RAM EQU 0xb000\nspr_data EQU 0xa000\n",
+    "circus/rank.asm":"score EQU 0xa000\nrank_table EQU 0xa002\n",
+    "circus/kempston.asm":"kdet EQU 0xa000\n",
+    "circus/beeper.asm":"fx_ptr EQU 0xa000\nbordr EQU 0xa002\ntn_o EQU 0xa003\n",
+    "circus/xor_rows.asm":"sd_cnt EQU 0xa000\n",
+  }
+  for file,defs in fixtures.items():
+   org,code=Asm().assemble("ORG 0x8000\n"+defs+(root/"core/z80"/file).read_text());self.assertEqual(org,0x8000);self.assertTrue(code)
 if __name__=="__main__":unittest.main()

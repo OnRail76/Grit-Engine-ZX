@@ -48,3 +48,14 @@ class DescendingShots:
             else:live.append((col,row))
         self.shots=live
         return hits
+
+def runner_crossing(old_x,new_x,jump_timer,chain,threshold=41):
+    """One crossing per obstacle, original jump window [7,23)."""
+    if not new_x<threshold<=old_x:return None,chain,0
+    if 7<=jump_timer<23:
+        chain=min(chain+1,30);return True,chain,10*(chain+4)
+    return False,0,0
+
+def giant_period(boss_index,hard=False):
+    """Original projectile update interval, in logic ticks."""
+    return max(1,5-min(max(boss_index-1,0),2)-int(bool(hard)))

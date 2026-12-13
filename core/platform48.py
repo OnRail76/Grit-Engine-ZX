@@ -156,3 +156,28 @@ def far_edge(player_x,width=32):
 
 def fall_is_lethal(origin,landing,threshold=6):
     return landing-origin>=threshold
+
+def stack_place(x,width,support_x,support_width,perfect_run=0,center_variant=False):
+    """Original overlap, clipped width, partial/perfect score and five-hit bonus."""
+    if min(width,support_width)<=0 or not 0<=perfect_run<5:raise ValueError("stack")
+    left=max(x,support_x);right=min(x+width,support_x+support_width)
+    if right<=left:return None,0,0
+    placed=right-left
+    perfect=placed==width and (not center_variant or width==support_width or left==support_x+1)
+    if not perfect:return (left,placed),250,0
+    n=perfect_run+1
+    return (left,placed),500+(2500 if n==5 else 0),n%5
+
+def multi_hit_score(values,streak):
+    """Original minigame multiplier and multi-hit bonus, saturating caller score."""
+    values=list(values)
+    if streak<0 or any(v<0 for v in values):raise ValueError("score")
+    if not values:return 0,0
+    n=streak+1
+    multiplier=5 if n>=10 else 3 if n>=5 else 2 if n>=3 else 1
+    return sum(values)*multiplier+(1000 if len(values)>=2 else 0),n
+
+def drop_result(delta):
+    """Original crane alignment: perfect <=2px, success <=8px, miss penalties."""
+    d=abs(delta)
+    return ("perfect",0) if d<=2 else ("valid",0) if d<=8 else ("miss",3 if d<=12 else 5)

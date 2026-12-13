@@ -46,3 +46,5 @@ Attract mode is part of a game, not a standalone GRIT tech demo.
 
 The two actual games are the demonstrations; no new TAP, art or technical
 demo has been added. Historical V2.0 release remains reproducible.
+
+Additional native Circus modules: clipped XOR rows, Kempston detection heuristic and frame-sliced beeper with explicit CPU budget. Additional reference rules: obstacle crossing/jump window, boss projectile cadence, stack overlap, multi-hit scoring and crane tolerance. The game-reference adapter verifies compiled original ENCOFREITOR map patches and compares the recovered assembler's output on the entire Circus source. Full route suites remain available with --long; not part of quick CI.
