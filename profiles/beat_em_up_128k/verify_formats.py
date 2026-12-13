@@ -17,7 +17,10 @@ def verify(src):
         ids=struct.unpack("<"+"H"*(len(raw)//2),raw)
         rows=[ids[i:i+128] for i in range(0,len(ids),128)]
         packed,_=compact_map(rows)
-        assert packed==banks[0][manifest["map"]-0xc000:manifest["title"]-0xc000],("map",phase)
+        attr=p/"assets/street/ATTR_TOP.bin"
+        # Phase 4/5 append scenery attributes before the compressed title.
+        expected=packed+(attr.read_bytes() if phase>=4 else b"")
+        assert expected==banks[0][manifest["map"]-0xc000:manifest["title"]-0xc000],("map",phase)
         for key,(bank,address) in manifest["frames"].items():
             actor,pose,face,shift=key.split("/")
             d=p/"assets"/actor
