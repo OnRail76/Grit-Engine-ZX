@@ -1,0 +1,45 @@
+name: Publicar GRIT ENGINE ZX V2.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-v20.yml'
+      - VERSION
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validar motor
+        run: |
+          test "$(cat VERSION)" = "2.0"
+          python -m pip install -r requirements.txt
+          sha256sum -c SHA256SUMS.txt
+          python grit.py verify
+      - name: Empaquetar fuentes sin demos tecnicas
+        run: |
+          set -eu
+          mkdir -p dist staging/GRIT_ENGINE_ZX_V2.0
+          git archive HEAD -- core profiles provenance docs tests tools reference grit.py requirements.txt LICENSE README.md VERSION RELEASE_NOTES.md | tar -x -C staging/GRIT_ENGINE_ZX_V2.0
+          (cd staging/GRIT_ENGINE_ZX_V2.0 && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          (cd staging && zip -qr ../dist/GRIT_ENGINE_ZX_V2.0.zip GRIT_ENGINE_ZX_V2.0)
+          (cd dist && sha256sum GRIT_ENGINE_ZX_V2.0.zip > SHA256SUMS.txt)
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if gh release view v2.0 >/dev/null 2>&1; then
+            echo "v2.0 ya existe, no se sobrescribe"
+            exit 0
+          fi
+          gh release create v2.0 dist/GRIT_ENGINE_ZX_V2.0.zip dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "GRIT ENGINE ZX V2.0 — 48K / 128K / +3" --notes-file RELEASE_NOTES.md --latest

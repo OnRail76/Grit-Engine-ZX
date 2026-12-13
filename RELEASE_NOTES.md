@@ -1,14 +1,14 @@
-# GRIT ENGINE ZX V1.1
+# GRIT ENGINE ZX V2.0 — 48K / 128K / +3
 
-Edición oficial y única vigente del banco de desarrollo por perfiles para ZX Spectrum 48K. Tony C. Ware · 2026.
+Tony C. Ware · 2026. Release del motor y herramientas de desarrollo.
 
-- Seis perfiles en un único selector. Los cinco originales cambian en RAM; el sexto utiliza multicarga en la misma cinta.
-- Perfil Horizontal Run & Gun de Escoria Sideral V1.0, con compositor antiparpadeo, scroll de suelo a 2 px, compresión de sprites, director de oleadas, grandes jefes, beeper prioritario y reserva de CPU.
-- Cargador corregido: SPACE debe soltarse antes de llamar a la ROM.
-- TAP definitivo: 77.802 bytes, seis bloques, SHA-256 `82036bb66376e3465ed91e7ab0d973cd429a39d0c5a528c5b0a153ef72dc7032`.
-- Regresiones automatizadas y aprobación del binario conjunto por el autor en Fuse el 26/11/2026. Sin afirmación de validación física.
+- Conserva los seis perfiles 48K, con sus referencias y regresiones.
+- Incorpora las técnicas de 60 CENT V0.28 y Papá Noel: doble pantalla, restauración selectiva, bancos, sprites enmascarados, compresión, mapas de 9 bits, AY, modelos de combate y director de oleadas.
+- Núcleo FDC uPD765 aislado, constructor DSK 720 KiB y adaptador de referencia local de 60 CENT.
+- Código, documentación, procedencia y pruebas automatizadas.
+- Los juegos publicados son las demostraciones del motor. No se crea una nueva Technology Demo ni se añade al paquete el directorio histórico demo.
+- La V1.1 conserva su TAP histórico en su propia release. La V2.0 no es un juego ni certifica una nueva ROM/TAP/DSK genérica. Los modelos de combate en Python y las nuevas primitivas Z80 requieren integración nativa por juego y validación en emulador/hardware. El ZIP de 60 CENT se importa localmente; no se redistribuye.
 
-V1.0 queda como referencia histórica y entrada reproducible del constructor. Ningún cambio de jugabilidad respecto al último TAP aprobado. No se publican alfas, FIX ni demos autónomas como descargas alternativas de V1.1.
-
-## Carga
-LOAD ""; 1–6 o Q/A y FIRE; X vuelve al menú. Para acceder a 6, continuar cinta y pulsar y soltar SPACE; para regresar, rebobinar y pulsar y soltar SPACE.
+Manual: docs/GRIT_ENGINE_ZX_2.0_128K.md
+Pruebas: python3 grit.py verify
+Regla de producción: nunca parchear sprites; rehacer poses completas.

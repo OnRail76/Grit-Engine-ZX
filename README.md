@@ -1,19 +1,12 @@
-# GRIT ENGINE ZX — V1.1
+# GRIT ENGINE ZX — V2.0
 
-**Tony C. Ware · 2026 · ZX Spectrum 48K · Z80**
+**Tony C. Ware · 2026 · ZX Spectrum 48K / 128K / +3 · Z80**
 
-Banco de desarrollo por perfiles. Seis tecnologías procedentes de Circo Dimensional, Halcones Estelares, ERROR 2026, Grit Claymore, Neptuno Ataca y Escoria Sideral. Cada perfil conserva su mapa de memoria y su renderizador.
+Banco de desarrollo por perfiles y módulos. Los videojuegos reales son las demostraciones del motor; no se producirán nuevas demos técnicas independientes.
 
-## Descarga oficial
+[Descarga V2.0: motor, fuentes y herramientas](https://github.com/OnRail76/Grit-Engine-ZX/releases/tag/v2.0) · [Manual 128K/+3](docs/GRIT_ENGINE_ZX_2.0_128K.md)
 
-[**GRIT ENGINE TECH DEMO V1.1 (TAP)**](https://github.com/OnRail76/Grit-Engine-ZX/releases/latest/download/GRIT_ENGINE_TECH_DEMO_V1.1.tap) · [Release y paquete completo](https://github.com/OnRail76/Grit-Engine-ZX/releases/latest)
-
-77.802 bytes · seis bloques TAP · SHA-256 `82036bb66376e3465ed91e7ab0d973cd429a39d0c5a528c5b0a153ef72dc7032`.
-
-V1.1 es la única edición vigente. El TAP es idéntico al último binario aprobado en Fuse por el autor el 26/11/2026. V1.0 queda como referencia histórica y dependencia del constructor; no es una segunda demo vigente.
-
-## Technology Demo
-
+## Perfiles 48K
 | Perfil | Tecnología |
 |---|---|
 | 1 | Fixed Platform — Circo Dimensional |
@@ -23,32 +16,24 @@ V1.1 es la única edición vigente. El TAP es idéntico al último binario aprob
 | 5 | Vertical Shmup — Neptuno Ataca |
 | 6 | Horizontal Run & Gun — Escoria Sideral |
 
-ZX Spectrum 48K: LOAD ""; 1–6 o Q/A y SPACE/FIRE; X vuelve al menú. QAOP + SPACE y Kempston. Los perfiles 1–5 conmutan en RAM. Para entrar en el 6, continúa la cinta cuando aparezca PLAY CINTA SPACE: pulsa y suelta SPACE. Para regresar, REBOBINA Y SPACE: rebobina y pulsa y suelta SPACE. Las demos 5 y 6 contienen solo la primera fase de su juego.
+La Technology Demo V1.1 queda como referencia histórica en su [release original](https://github.com/OnRail76/Grit-Engine-ZX/releases/tag/v1.1), no como objetivo de desarrollo nuevo.
+
+## 128K/+3
+Nuevas primitivas Z80 y herramientas de formatos basadas en 60 CENT y Papá Noel, con modelos de combate y carga por sectores. Consultar el manual para requisitos y límites de integración. No se afirma que exista un nuevo juego genérico completo ni validación física.
 
 ## Desarrollo
-
-- `core/`: formatos y extracciones Z80 con procedencia.
-- `profiles/`: perfiles de referencia, banco de rendimiento y constructor horizontal.
-- `demo/technology_demo_v11/`: constructor y regresiones del selector oficial.
-- `demo/technology_demo/`: base histórica V1.0 necesaria para reconstruir V1.1.
-- `provenance/`: commits fijados e inventario.
-- `docs/`: documentación técnica.
+- `core/`: formatos y rutinas.
+- `profiles/`: perfiles y referencias.
+- `provenance/`: procedencia e inventario.
+- `docs/`: manuales.
+- `tests/`: regresiones.
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 grit.py verify
-python3 grit.py import Escoria-Sideral
-python3 grit.py demo6
-python3 demo/technology_demo_v11/build.py
-python3 demo/technology_demo_v11/test_switch.py
 ```
 
-[Manual de uso, mapa de memoria y construcción V1.1](demo/technology_demo_v11/LEEME.md) · [Arquitectura del perfil 6 y multicarga](docs/GRIT_ENGINE_ZX_V1.1_ESCORIA.md) · [Manual técnico histórico V1.0](docs/GRIT_ENGINE_48K_MANUAL_TECNICO_V1.0.pdf).
-
-## Alcance y validación
-
-El motor incorpora compositor antiparpadeo por bandas, compresión de sprites por diccionario, scroll de suelo a 2 px, director de oleadas, jefes por parches y beeper con prioridades y reserva de CPU. La transición de cinta espera la liberación de SPACE antes de acceder a la ROM. La demo conjunta ha sido aprobada en Fuse por el autor; las pruebas automatizadas simulan ROM e interrupciones. No se certifica hardware físico ni ABI Z80 universal. Los cuatro proyectos originales no empaquetados se recuperan mediante los commits fijados (`python3 grit.py import all`, requiere Git y conexión). No se modifican los repositorios de los juegos.
+Para importar referencias y ejecutar los tests específicos, consultar el manual. La V2.0 no redistribuye el ZIP original de 60 CENT.
 
 ## Licencias
-
 Código e infraestructura MIT, conservando las atribuciones originales de LICENSE. Los gráficos y contenidos se conservan como referencia; no se amplían sus permisos de reutilización.
