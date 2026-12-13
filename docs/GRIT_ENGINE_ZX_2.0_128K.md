@@ -54,3 +54,5 @@ Santa's two-enemy limit. Four slots are the tested 60 CENT baseline, not a
 claim that an arbitrary game sustains more.
 
 Additional native includes: span_sprite.asm and ay11.asm. These are not yet linked or instruction-tested in a new generic demo. The isolated FDC emitter has a relocation regression; the full original FDC service is tested by the imported reference.
+
+Source regression rerun: 14 current original scripts passed. Historical test_arcade08.py fails its exact original font assertion because V0.28 alters glyphs; preserved, explicitly excluded from the current gate. The original DSK was rebuilt again: SHA256 c5f625507f55a2e45729f733ba9ccfb8fffc8fcfc2ae40277726995de19816fe, all original FDC tests passed. verify_formats.py compares new formats against the local source archive; requires the pinned archive and is not included in public CI.
