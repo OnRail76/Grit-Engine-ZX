@@ -16,11 +16,11 @@ No characters, maps, music, or third-party assets copied into GRIT.
 | Native span coding, 0/4 px shifts, 56px special pad | core/cent128.py |
 | Row-shared 9-bit map, exact 128-column format | core/cent128.py |
 | RLE/LZ loading-screen codec | core/cent128.py |
-| 11 AY registers/tick, dictionaries | core/cent128.py |
+| 11 AY registers/IRQ, 4-tick row advance, dictionaries | core/cent128.py |
 | Actor separation, complete walk cycles, guard/counter, objects, campaign | core/beat_em_up.py reference models |
 | Native original rendering, collision, AI, director, AY, IM2, HUD | pinned import and regression adapter |
 | CPCEMU 720KiB disk builder | core/dsk128.py |
-| Original native uPD765 emitter | extract-fdc from pinned source; game-specific boot/service are in reference |
+| Original native uPD765 emitter | core/z80/zx128/fdc_emit.py; game-specific boot/service are in reference |
 
 ## Run
     python -m unittest discover -s tests -v
@@ -52,3 +52,5 @@ Use complete poses (never patch sprites), stable feet anchors, opaque black
 silhouettes and high contrast on the fighting floor. Do not prescribe
 Santa's two-enemy limit. Four slots are the tested 60 CENT baseline, not a
 claim that an arbitrary game sustains more.
+
+Additional native includes: span_sprite.asm and ay11.asm. These are not yet linked or instruction-tested in a new generic demo. The isolated FDC emitter has a relocation regression; the full original FDC service is tested by the imported reference.
