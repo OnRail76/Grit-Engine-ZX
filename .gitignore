@@ -1,0 +1,4 @@
+# Imported source-reference trees, assets and generated scratch
+/upstream/
+__pycache__/
+*.pyc
