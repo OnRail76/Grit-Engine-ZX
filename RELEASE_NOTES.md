@@ -1,14 +1,22 @@
-# GRIT ENGINE ZX V2.0 — 48K / 128K / +3
+# GRIT ENGINE ZX V2.1 — 48K / 128K / +3
 
-Tony C. Ware · 2026. Release del motor y herramientas de desarrollo.
+Tony C. Ware · 2026. Ampliación acumulativa del motor V2.0.
 
-- Conserva los seis perfiles 48K, con sus referencias y regresiones.
-- Incorpora las técnicas de 60 CENT V0.28 y Papá Noel: doble pantalla, restauración selectiva, bancos, sprites enmascarados, compresión, mapas de 9 bits, AY, modelos de combate y director de oleadas.
-- Núcleo FDC uPD765 aislado, constructor DSK 720 KiB y adaptador de referencia local de 60 CENT.
-- Código, documentación, procedencia y pruebas automatizadas.
-- Los juegos publicados son las demostraciones del motor. No se crea una nueva Technology Demo ni se añade al paquete el directorio histórico demo.
-- La V1.1 conserva su TAP histórico en su propia release. La V2.0 no es un juego ni certifica una nueva ROM/TAP/DSK genérica. Los modelos de combate en Python y las nuevas primitivas Z80 requieren integración nativa por juego y validación en emulador/hardware. El ZIP de 60 CENT se importa localmente; no se redistribuye.
+## ENCOFREITOR — perfil 07
+- Terreno dinámico 32×24, parches de celdas y tramos, deduplicación, RLE, diccionario gráfico con atributos, dibujo diferencial.
+- Modelos de ascensor, salto/caída, recogida persistente, entradas contextuales, aparición segura, apilamiento y puntuación.
+- Decodificadores Z80, búsqueda de rutas y adaptador de pruebas del juego original.
 
-Manual: docs/GRIT_ENGINE_ZX_2.0_128K.md
-Pruebas: python3 grit.py verify
-Regla de producción: nunca parchear sprites; rehacer poses completas.
+## Circus Tony — perfil 08
+- Rutinas Z80 originales de celdas, predesplazamiento, XOR, ranking, beeper y detección Kempston.
+- Ensamblador Python original, modelos de presupuesto de peligro, runner, rachas y proyectiles de jefes grandes.
+- Compilación y comprobación estructural TAP/SNA del juego original.
+
+## Validación y alcance
+- Regresiones de GRIT 48K/128K, compilación del juego Circus con el ensamblador recuperado, comparación de los parches compilados de ENCOFREITOR y pruebas cortas de sus modos, chispas, muerte, fuentes y finales.
+- Los recorridos largos de ENCOFREITOR se pueden ejecutar con --long. No se afirma una nueva validación de hardware.
+- Los subsistemas ligados al estado particular de cada juego se conservan como referencias fijadas; los modelos Python no equivalen a un motor Z80 completo listo para enlazar.
+- Ocho perfiles 48K y ampliación 128K/+3 de V2.0 (60 CENT, Santa, AY, doble búfer y FDC). El ZIP original de 60 CENT se importa localmente.
+- Los juegos reales son las demostraciones. Sin nuevas demos técnicas ni copias de ENCOFREITOR/Circus Tony en el paquete. La V1.1 histórica conserva su TAP en su propia release.
+
+Documentación: provenance/arcade48_sources.md y docs/GRIT_ENGINE_ZX_2.0_128K.md.

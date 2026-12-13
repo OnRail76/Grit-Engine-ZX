@@ -40,7 +40,7 @@ def profile(name):
             base=ROOT/'upstream'/repo
             if not base.exists():raise SystemExit(f'Perfil no descargado: python3 grit.py import {repo}')
             if git(base,'rev-parse','HEAD')!=r['commit']:raise SystemExit('Commit distinto al fijado; abortando')
-            return base/r['cwd'],r['build'],(['test_kempston.py','test_loading.py','test_audio.py','test_audio212.py','test_render.py','test_boss20.py'] if name=='horizontal_escoria' else [])
+            return base/r['cwd'],r['build'],r.get('tests', ['test_kempston.py','test_loading.py','test_audio.py','test_audio212.py','test_render.py','test_boss20.py'] if name=='horizontal_escoria' else [])
     raise SystemExit(f'Perfil desconocido: {name}')
 
 def main():

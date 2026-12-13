@@ -117,5 +117,50 @@
       "JUEGO/ESCORIA_SIDERAL_V1.0.tap": "26310a59030662f9a5fcd5a0b20235a0bd1b775a"
     },
     "tap_sha256": "250c3210909e3479801fbec8212b2745d588a9035ae2c6b7c4d87c847a8990f2"
+  },
+  "ENCOFREITOR": {
+    "commit": "4acfa58eda7a96fe6165c5acd1b7a586f1c8ef31",
+    "profile": "construction_48k",
+    "cwd": "game/ENCOFREITOR_V1.1",
+    "build": [
+      "build.py"
+    ],
+    "tests": [
+      "test_font.py",
+      "test_modes.py",
+      "test_spark.py",
+      "test_death.py",
+      "test_endings.py"
+    ],
+    "paths": [
+      "game/ENCOFREITOR_V1.1",
+      "LICENSE"
+    ],
+    "blobs": {
+      "game/ENCOFREITOR_V1.1/build.py": "e70e9eb219fd7770dc53c6a6e2927f61113693a0",
+      "game/ENCOFREITOR_V1.1/test_routes.py": "c3c1df2352ffba81cd0dc3094689f1d530ddce93",
+      "game/ENCOFREITOR_V1.1/modes.py": "ea17f6755cd64465a2b3fe03cf6d2ac9dc7cd5c7"
+    }
+  },
+  "Circus-Tony-ZX": {
+    "commit": "58e091a1d39f223b9b0daa3471241b2bbee52a30",
+    "profile": "circus_arcade_48k",
+    "cwd": "02_Fuentes",
+    "build": [
+      "construir.py"
+    ],
+    "tests": [
+      "verificar.py"
+    ],
+    "paths": [
+      "02_Fuentes",
+      "LICENSE",
+      "RIGHTS.md"
+    ],
+    "blobs": {
+      "02_Fuentes/circus.asm": "07aaf08acc0f289be31f052b8ad5afd692c6a133",
+      "02_Fuentes/giant.asm": "369207e1d298ae8454d45a6ed3737377f4f2ba64",
+      "02_Fuentes/z80asm.py": "997415d4d68542d3e0878020f698fef4414ceba5"
+    }
   }
 }
