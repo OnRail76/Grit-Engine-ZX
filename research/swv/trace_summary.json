@@ -1,0 +1,37 @@
+{
+  "machine": "128K",
+  "tstates": 85089615,
+  "instructions": 8139020,
+  "unique_bank_pc": 2814,
+  "main_BC00": 554,
+  "scroll_BC8A": 746,
+  "tile_row_BD23": 47,
+  "present_bank1_C0D3": 555,
+  "present_first_LDI_bank1_C0F5": 106512,
+  "pointer_update_bank1_C138": 745,
+  "pointer_wrap_bank1_C147": 3,
+  "restore_bank1_C15F": 553,
+  "sprite_dispatch_BDC9": 2627,
+  "mask_inner_BED1": 50671,
+  "projectile_XOR_bank1_C959": 3006,
+  "collision_bank1_C9CA": 553,
+  "collision_overlap_bank1_CA82": 290,
+  "spawn_request_bank1_D4C3": 5,
+  "spawn_slot_bank1_D4F7": 21,
+  "SFX_tick_bank1_F8A6": 554,
+  "IM2_B0B0": 275,
+  "IM2_music_B0BB": 64,
+  "port_writes": {
+    "7FFD": 7533,
+    "FFFD": 1981,
+    "BFFD": 1981
+  },
+  "paging_values": {
+    "7": 111,
+    "1": 3975,
+    "0": 933,
+    "3": 1764,
+    "4": 750
+  },
+  "last_pc": "0xc125"
+}

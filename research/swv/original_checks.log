@@ -1,0 +1,4 @@
+Original 192 x 24 presentation verified; T-states: 83115
+Original: 390 pointer steps, two wraps verified
+Original: 32 masked sprite checks passed
+Original: 32 dirty-rectangle restorations verified
