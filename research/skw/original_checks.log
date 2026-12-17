@@ -1,0 +1,3 @@
+Original: 32 x 16 cyclic 16-bit rotations verified
+Original: 128 x 28 row copies verified; nominal T-states: 61006
+Original: 32 synthetic 24x3 masked sprite draws verified

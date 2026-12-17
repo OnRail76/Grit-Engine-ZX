@@ -1,0 +1,40 @@
+{
+  "48": {
+    "T_states": 83865612,
+    "instructions": 7676153,
+    "unique_PC": 3906,
+    "main_loop_9421": 311,
+    "present_A25E": 311,
+    "irq_9D63": 604,
+    "collision_checks_B657": 311,
+    "collision_accepted_B6B2": 59,
+    "masked_dispatch_A2AC": 2533,
+    "terrain_rotate_973B": 620,
+    "star_pass_785B": 310,
+    "clear_pass_97AA": 311,
+    "wave_dispatch_5F90": 8,
+    "AY_data_writes_FC18": 2251,
+    "AY_data_writes_8070": 109,
+    "paging_7FFD_top100_port_log": 0,
+    "last_pc": "0xa297"
+  },
+  "128": {
+    "T_states": 83865601,
+    "instructions": 7683885,
+    "unique_PC": 3959,
+    "main_loop_9421": 307,
+    "present_A25E": 306,
+    "irq_9D63": 606,
+    "collision_checks_B657": 307,
+    "collision_accepted_B6B2": 58,
+    "masked_dispatch_A2AC": 2565,
+    "terrain_rotate_973B": 612,
+    "star_pass_785B": 306,
+    "clear_pass_97AA": 307,
+    "wave_dispatch_5F90": 8,
+    "AY_data_writes_FC18": 2255,
+    "AY_data_writes_8070": 107,
+    "paging_7FFD_top100_port_log": 0,
+    "last_pc": "0xa9fe"
+  }
+}
