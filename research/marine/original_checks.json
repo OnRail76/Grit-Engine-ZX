@@ -1,0 +1,13 @@
+{
+  "checks": 251,
+  "nominal_tstates": {
+    "blend_8_pixels": 448,
+    "present_16_bands": 75718,
+    "geometry_lookup_min": 302,
+    "geometry_lookup_max": 327,
+    "coarse_scroll_min": 37155,
+    "coarse_scroll_max": 37155,
+    "actor_overlap_min": 144,
+    "actor_overlap_max": 267
+  }
+}

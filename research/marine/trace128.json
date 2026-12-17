@@ -1,0 +1,38 @@
+{
+  "intervals": 600,
+  "frame_duration": 70908,
+  "tstates": 42544808,
+  "simulator_opcode_steps": 4537452,
+  "unique_pc": 3289,
+  "accepted_irqs": 518,
+  "end_pc": "B289",
+  "hits": {
+    "9FE1": 81,
+    "BA50": 69,
+    "BB2C": 81,
+    "BB89": 14335,
+    "BBFB": 6621,
+    "BC8A": 3936,
+    "AB7C": 81,
+    "BE75": 607,
+    "A6AC": 0,
+    "B396": 1071,
+    "B3C4": 22,
+    "AA5B": 81,
+    "ABF2": 59,
+    "BC7C": 82,
+    "6406": 80,
+    "C1DB": 0,
+    "D323": 8400,
+    "D327": 8400
+  },
+  "port_writes": {
+    "7FFD": 1328,
+    "BEFD": 8400,
+    "FFFD": 8400
+  },
+  "page_values": {
+    "16": 664,
+    "17": 664
+  }
+}

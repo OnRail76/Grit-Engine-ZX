@@ -1,0 +1,73 @@
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v
+test_assemble (test_arcade48.ArcadeTests.test_assemble) ... ok
+test_circus (test_arcade48.ArcadeTests.test_circus) ... ok
+test_collect (test_arcade48.ArcadeTests.test_collect) ... ok
+test_edges (test_arcade48.ArcadeTests.test_edges) ... ok
+test_lift (test_arcade48.ArcadeTests.test_lift) ... ok
+test_more_rules (test_arcade48.ArcadeTests.test_more_rules) ... ok
+test_patch (test_arcade48.ArcadeTests.test_patch) ... ok
+test_rle (test_arcade48.ArcadeTests.test_rle) ... ok
+test_route (test_arcade48.ArcadeTests.test_route) ... ok
+test_tiles (test_arcade48.ArcadeTests.test_tiles) ... ok
+test_ay (test_cent128.CentTests.test_ay) ... ok
+test_bank7 (test_cent128.CentTests.test_bank7) ... ok
+test_combat (test_cent128.CentTests.test_combat) ... ok
+test_disk (test_cent128.CentTests.test_disk) ... ok
+test_intro (test_cent128.CentTests.test_intro) ... ok
+test_map (test_cent128.CentTests.test_map) ... ok
+test_pickup_campaign (test_cent128.CentTests.test_pickup_campaign) ... ok
+test_sprite (test_cent128.CentTests.test_sprite) ... ok
+test_relocation (test_fdc_emit.FDCTests.test_relocation) ... ok
+test_preshift (test_formats.Formats.test_preshift) ... ok
+test_tap (test_formats.Formats.test_tap) ... ok
+test_tiles (test_formats.Formats.test_tiles) ... ok
+test_ula (test_formats.Formats.test_ula) ... ok
+test_addresses (test_marine.MarineTests.test_addresses) ... ok
+test_bad_arguments (test_marine.MarineTests.test_bad_arguments) ... ok
+test_column_ring (test_marine.MarineTests.test_column_ring) ... ok
+test_copy (test_marine.MarineTests.test_copy) ... ok
+test_dirty_bands (test_marine.MarineTests.test_dirty_bands) ... ok
+test_height (test_marine.MarineTests.test_height) ... ok
+test_landing (test_marine.MarineTests.test_landing) ... ok
+test_selectors (test_marine.MarineTests.test_selectors) ... ok
+test_wrap_overlap (test_marine.MarineTests.test_wrap_overlap) ... ok
+test_initial (test_ring.RingTests.test_initial) ... ok
+test_invalid (test_ring.RingTests.test_invalid) ... ok
+test_restore (test_ring.RingTests.test_restore) ... ok
+test_tiles (test_ring.RingTests.test_tiles) ... ok
+test_union (test_ring.RingTests.test_union) ... ok
+test_wrap (test_ring.RingTests.test_wrap) ... ok
+test_invalid (test_sfx_pool.EffectsTests.test_invalid) ... ok
+test_noise_and_delta (test_sfx_pool.EffectsTests.test_noise_and_delta) ... ok
+test_priority (test_sfx_pool.EffectsTests.test_priority) ... ok
+test_address (test_stream.StreamTests.test_address) ... ok
+test_ay (test_stream.StreamTests.test_ay) ... ok
+test_cache (test_stream.StreamTests.test_cache) ... ok
+test_hit (test_stream.StreamTests.test_hit) ... ok
+test_shift (test_stream.StreamTests.test_shift) ... ok
+test_timed_events (test_stream.StreamTests.test_timed_events) ... ok
+test_ay (test_zx128.ZX128Tests.test_ay) ... ok
+test_banks (test_zx128.ZX128Tests.test_banks) ... ok
+test_camera_and_clipping (test_zx128.ZX128Tests.test_camera_and_clipping) ... ok
+test_combat (test_zx128.ZX128Tests.test_combat) ... ok
+test_depth_and_pivot (test_zx128.ZX128Tests.test_depth_and_pivot) ... ok
+test_dirty_both_screens (test_zx128.ZX128Tests.test_dirty_both_screens) ... ok
+test_disk (test_zx128.ZX128Tests.test_disk) ... ok
+test_map (test_zx128.ZX128Tests.test_map) ... ok
+test_masks (test_zx128.ZX128Tests.test_masks) ... ok
+test_paging (test_zx128.ZX128Tests.test_paging) ... ok
+test_tiles (test_zx128.ZX128Tests.test_tiles) ... ok
+test_wave (test_zx128.ZX128Tests.test_wave) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.213s
+
+OK
+profiles/vertical_bench/Neptuno_Engine.tap 5 2164ee58b91cce39cc11851a53e66b476d921b733676beb65b72ec7e16a0c711
+profiles/vertical_neptuno/NEPTUNO_ATACA_SIRIA_011.tap 19 758f5e3138df181ce58e12c22c8d26ccd69ae2ba535fbfafcc204c6ae72d3f98
+profiles/vertical_neptuno/NEPTUNO_ATACA_GRECIA_011.tap 21 a8cdf5467cf4a9e71c0f3f4df9c5a3e3717fa7dccc81931b8937620783e12c54
+profiles/vertical_neptuno/NEPTUNO_ATACA_FRANCIA_011.tap 17 91ca078cfe7e4808bc7433dca78ae04140c466ee4dbd3b69ab582b70928fe01e
+profiles/vertical_neptuno/NEPTUNO_ATACA_BARCELONA_011.tap 15 b29127a82c5fdf07e4cbefdc057be019931c997aef742faa3ce0b77eaed9e6ba
+profiles/vertical_neptuno/NEPTUNO_ATACA_011.tap 23 c72b02d640e6aa824dd8e612344355dfa7851140eacfc3d1f62c3cd1499d3ea4
+reference/NEPTUNO_ATACA_V1.0.tap 23 c72b02d640e6aa824dd8e612344355dfa7851140eacfc3d1f62c3cd1499d3ea4
+horizontal_escoria: not imported; verification skipped

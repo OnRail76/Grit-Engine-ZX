@@ -1,0 +1,58 @@
+[
+  {
+    "size": 62983,
+    "sha256": "e4f577afed8d583ce3b99aa91cd474f5d24c3ecac7d11f67eee627dbc9702c20",
+    "blocks": 1596,
+    "lengths": {
+      "19": 2,
+      "391": 1,
+      "2050": 1,
+      "36": 1592
+    },
+    "checksum_errors": 0,
+    "numbered_records": 1592,
+    "record_id_unique": true,
+    "record_id_ranges": [
+      [
+        0,
+        215
+      ],
+      [
+        4096,
+        5279
+      ],
+      [
+        8192,
+        8383
+      ]
+    ]
+  },
+  {
+    "size": 66054,
+    "sha256": "cb84aaadf68f40e727eb112b4fec22613fd971af317eab562218e65d567a03ab",
+    "blocks": 1596,
+    "lengths": {
+      "19": 2,
+      "390": 1,
+      "5122": 1,
+      "36": 1592
+    },
+    "checksum_errors": 0,
+    "numbered_records": 1592,
+    "record_id_unique": true,
+    "record_id_ranges": [
+      [
+        0,
+        215
+      ],
+      [
+        12288,
+        13471
+      ],
+      [
+        16384,
+        16575
+      ]
+    ]
+  }
+]
